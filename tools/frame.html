@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tuka frame</title>
+<!-- Screenshot helper: shows the game in an iframe of an exact size (Chrome windows have a
+     minimum width, so a phone-sized window is not really phone-sized). Like an itch embed.
+     Usage: tools/frame.html?w=390&h=844&q=<url-encoded query for index.html> -->
+<style>body { margin: 0; background: #222; } iframe { border: 0; display: block; }</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script>
+  var q = new URLSearchParams(location.search), f = document.getElementById('f');
+  f.width = q.get('w') || 390;
+  f.height = q.get('h') || 844;
+  f.src = '../index.html' + (q.get('q') ? '?' + q.get('q') : '');
+</script>
+</body>
+</html>
